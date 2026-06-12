@@ -1,0 +1,60 @@
+esphome:
+  name: novy-rf-gateway
+  
+  libraries:
+    - sui77/rc-switch
+    
+  includes:
+    - novy_tx.h
+
+  platformio_options:
+    upload_speed: 115200
+
+  on_boot:
+    - priority: 200
+      then:
+        - lambda: |-
+            novy_hardware.init();
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+wifi:
+  ssid: "WIFI_SSID"
+  password: "WIFI_PASSWORD"
+
+api:
+
+logger:
+
+# Clean, stateless buttons tracking our global C++ object directly
+button:
+  - platform: template
+    name: "Kitchen Hood Power Toggle"
+    icon: "mdi:power"
+    on_press:
+      lambda: |-
+        novy_hardware.send_cmd(87507);
+
+  - platform: template
+    name: "Kitchen Hood Light Toggle"
+    icon: "mdi:lightbulb"
+    on_press:
+      lambda: |-
+        novy_hardware.send_cmd(87505);
+
+  - platform: template
+    name: "Kitchen Hood Fan Up"
+    icon: "mdi:plus"
+    on_press:
+      lambda: |-
+        novy_hardware.send_cmd(1365);
+
+  - platform: template
+    name: "Kitchen Hood Fan Down"
+    icon: "mdi:minus"
+    on_press:
+      lambda: |-
+        novy_hardware.send_cmd(1366);
