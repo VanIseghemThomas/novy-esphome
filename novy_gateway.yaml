@@ -22,8 +22,8 @@ esp32:
     type: arduino
 
 wifi:
-  ssid: "WIFI_SSID"
-  password: "WIFI_PASSWORD"
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
 
 api:
 
@@ -32,28 +32,28 @@ logger:
 # Clean, stateless buttons tracking our global C++ object directly
 button:
   - platform: template
-    name: "Kitchen Hood Power Toggle"
+    name: "Power Toggle"
     icon: "mdi:power"
     on_press:
       lambda: |-
         novy_hardware.send_cmd(87507);
 
   - platform: template
-    name: "Kitchen Hood Light Toggle"
+    name: "Light Toggle"
     icon: "mdi:lightbulb"
     on_press:
       lambda: |-
         novy_hardware.send_cmd(87505);
 
   - platform: template
-    name: "Kitchen Hood Fan Up"
+    name: "Fan Up"
     icon: "mdi:plus"
     on_press:
       lambda: |-
         novy_hardware.send_cmd(1365);
 
   - platform: template
-    name: "Kitchen Hood Fan Down"
+    name: "Fan Down"
     icon: "mdi:minus"
     on_press:
       lambda: |-
